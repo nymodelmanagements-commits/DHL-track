@@ -28,6 +28,7 @@ export interface Shipment {
   origin: string;
   destination: string;
   serviceLevel: string;
+  packageType?: string;
   piecesWeight: string;
   stages: RouteStage[];
   events: TravelEvent[];
@@ -40,6 +41,7 @@ export interface NewShipmentInput {
   origin: string;
   destination: string;
   serviceLevel: string;
+  packageType?: string;
   piecesWeight: string;
   statusSummary: string;
 }

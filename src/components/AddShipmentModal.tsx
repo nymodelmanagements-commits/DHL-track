@@ -16,6 +16,7 @@ const INITIAL_FORM: NewShipmentInput = {
   origin: '',
   destination: '',
   serviceLevel: 'International Priority Express',
+  packageType: '',
   piecesWeight: '1 Piece • 1.8 kg',
   statusSummary: '',
 };
@@ -130,6 +131,25 @@ export function AddShipmentModal({
                   setForm((prev) => ({ ...prev, receiverName: e.target.value }))
                 }
                 placeholder="Full name"
+                className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="new-package-type"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
+              >
+                Package Type
+              </label>
+              <input
+                id="new-package-type"
+                type="text"
+                value={form.packageType ?? ''}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, packageType: e.target.value }))
+                }
+                placeholder="e.g., Briefcase, Box"
                 className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
               />
             </div>

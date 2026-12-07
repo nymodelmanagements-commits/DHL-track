@@ -10,6 +10,9 @@ export function ShipmentDetailsCard({ shipment }: ShipmentDetailsCardProps) {
     { label: 'Origin', value: shipment.origin },
     { label: 'Final Destination', value: shipment.destination },
     { label: 'Service Level', value: shipment.serviceLevel },
+    ...(shipment.packageType
+      ? [{ label: 'Package Type', value: shipment.packageType }]
+      : []),
     { label: 'Pieces / Weight', value: shipment.piecesWeight, tabular: true },
   ];
 

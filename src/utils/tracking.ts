@@ -138,6 +138,7 @@ export function createCustomShipment(input: NewShipmentInput): Shipment {
     origin,
     destination,
     serviceLevel: input.serviceLevel.trim() || 'International Priority Express',
+    packageType: input.packageType?.trim() || 'Parcel',
     piecesWeight: input.piecesWeight.trim() || '1 Piece • 1.8 kg',
     isCustom: true,
     stages: [

@@ -56,7 +56,7 @@ export function ShipmentOverviewCard({
     >
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
         <div className="space-y-3 min-w-0">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="text-xs font-medium text-slate-500">
               Tracking Number
             </span>
@@ -66,6 +66,16 @@ export function ShipmentOverviewCard({
             <span className="text-xs font-medium text-slate-500">
               {shipment.serviceLevel}
             </span>
+            {shipment.packageType && (
+              <>
+                <span className="text-slate-300" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-xs font-medium text-slate-600 tabular-nums">
+                  {shipment.packageType} ({shipment.piecesWeight})
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

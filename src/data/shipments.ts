@@ -21,7 +21,8 @@ export const INITIAL_SHIPMENTS: Record<string, Shipment> = {
     origin: 'Zurich, Switzerland (CH)',
     destination: '4342 Desert Lake Road, Verona, Ontario, K0H 2W0, Canada',
     serviceLevel: 'International Priority Express',
-    piecesWeight: '1 Piece • 2.4 kg',
+    packageType: 'Briefcase',
+    piecesWeight: '1 Piece • 26 kg',
     stages: [
       {
         id: 'origin',
