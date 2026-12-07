@@ -1,0 +1,6 @@
+{
+  "name": "AeroVeloce Express",
+  "description": "Global express parcel and freight tracking portal for AeroVeloce Express.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
