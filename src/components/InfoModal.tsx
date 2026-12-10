@@ -45,7 +45,7 @@ export function InfoModal({ topic, onClose }: InfoModalProps) {
             >
               {isStandards
                 ? 'International Transit Standards'
-                : 'AeroVeloce Customer Support'}
+                : 'Customs & Support Desk'}
             </h2>
           </div>
           <button
@@ -65,19 +65,19 @@ export function InfoModal({ topic, onClose }: InfoModalProps) {
                 <strong className="text-[#0F172A]">
                   International Priority Express
                 </strong>{' '}
-                shipments depart European origin hubs daily via dedicated air cargo corridors to North American gateways.
+                shipments route through our primary European air freight hub in Leipzig before crossing the Atlantic to North American gateways.
               </p>
               <dl className="divide-y divide-slate-100 border-t border-b border-slate-100">
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-slate-500">Europe to Canada Transit</dt>
                   <dd className="font-semibold text-[#0F172A] tabular-nums">
-                    3–4 Business Days
+                    4–6 Business Days
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-500">European Regional Hubs</dt>
+                  <dt className="text-slate-500">European Air Freight Hub</dt>
                   <dd className="font-semibold text-[#0F172A]">
-                    Frankfurt (FRA) / Leipzig (LEJ)
+                    Leipzig (LEJ) / Frankfurt (FRA)
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
@@ -91,9 +91,15 @@ export function InfoModal({ topic, onClose }: InfoModalProps) {
           ) : (
             <>
               <p>
-                Need assistance with customs clearance, delivery instructions, or commercial invoice verification? Contact AeroVeloce Express Global Desk.
+                Shipments originating outside the European Union (such as Switzerland) undergo export transit verification at our Leipzig International Air Hub prior to transatlantic loading.
               </p>
               <dl className="divide-y divide-slate-100 border-t border-b border-slate-100">
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-slate-500">Leipzig Customs Brokerage</dt>
+                  <dd className="font-mono font-medium text-[#0F172A] tabular-nums">
+                    +49 341 224 8810
+                  </dd>
+                </div>
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-slate-500">European Dispatch Desk</dt>
                   <dd className="font-mono font-medium text-[#0F172A] tabular-nums">
@@ -107,9 +113,9 @@ export function InfoModal({ topic, onClose }: InfoModalProps) {
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-500">Priority Support Email</dt>
+                  <dt className="text-slate-500">Customs Documentation</dt>
                   <dd className="font-medium text-[#0F172A]">
-                    care@aeroveloce-express.com
+                    customs@aeroveloce-express.com
                   </dd>
                 </div>
               </dl>

@@ -1,4 +1,11 @@
-import { Check, CircleDot, MapPin, Plane, Truck } from 'lucide-react';
+import {
+  AlertTriangle,
+  Check,
+  CircleDot,
+  MapPin,
+  Plane,
+  Truck,
+} from 'lucide-react';
 import type { RouteStage, Shipment } from '../types/shipment';
 
 interface RouteProgressTrackerProps {
@@ -9,7 +16,10 @@ function getStageIcon(stage: RouteStage, index: number) {
   if (stage.state === 'completed') {
     return <Check className="w-4 h-4 text-white" aria-hidden="true" />;
   }
-  if (index === 1) {
+  if (stage.state === 'hold') {
+    return <AlertTriangle className="w-4 h-4 text-white" aria-hidden="true" />;
+  }
+  if (stage.state === 'active' && index === 1) {
     return <Plane className="w-4 h-4 text-[#0F172A]" aria-hidden="true" />;
   }
   if (index === 2) {
@@ -22,6 +32,11 @@ function getStageIcon(stage: RouteStage, index: number) {
 }
 
 export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
+  const completedCount = shipment.stages.filter(
+    (s) => s.state === 'completed'
+  ).length;
+  const hasHold = shipment.stages.some((s) => s.state === 'hold');
+
   return (
     <section
       aria-labelledby="route-progress-heading"
@@ -40,7 +55,8 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
           </p>
         </div>
         <div className="text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap shrink-0">
-          Stage 1 of {shipment.stages.length} Completed
+          Stage {completedCount} of {shipment.stages.length} Completed
+          {hasHold ? ' · Customs Hold Active' : ''}
         </div>
       </div>
 
@@ -50,14 +66,17 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
           {shipment.stages.map((stage, index) => {
             const isLast = index === shipment.stages.length - 1;
             const isCompleted = stage.state === 'completed';
+            const isHold = stage.state === 'hold';
             const isActive = stage.state === 'active';
+            const isHighlighted = isHold || isActive;
 
-            const lineColor = isCompleted
-              ? 'bg-[#10B981]'
-              : 'bg-slate-200';
+            const lineColor = isCompleted ? 'bg-[#059669]' : 'bg-slate-200';
 
             return (
-              <div key={stage.id} className="relative flex flex-col items-center text-center px-3">
+              <div
+                key={stage.id}
+                className="relative flex flex-col items-center text-center px-3"
+              >
                 {!isLast && (
                   <div
                     aria-hidden="true"
@@ -66,16 +85,18 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
                 )}
 
                 <div className="relative z-10 flex items-center justify-center">
-                  {isActive && (
+                  {isHighlighted && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#F59E0B]/40 animate-hub-ring"
+                      className="absolute inset-0 rounded-full bg-[#D97706]/40 animate-hub-ring"
                     />
                   )}
                   <div
                     className={`relative w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors ${
                       isCompleted
-                        ? 'bg-[#10B981] border-[#10B981]'
+                        ? 'bg-[#059669] border-[#059669]'
+                        : isHold
+                        ? 'bg-[#D97706] border-[#D97706]'
                         : isActive
                         ? 'bg-[#F59E0B] border-[#F59E0B]'
                         : 'bg-white border-slate-300'
@@ -96,7 +117,7 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
                     className={`text-xs font-semibold pt-0.5 ${
                       isCompleted
                         ? 'text-[#059669]'
-                        : isActive
+                        : isHold || isActive
                         ? 'text-[#B45309]'
                         : 'text-slate-400'
                     }`}
@@ -115,7 +136,9 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
         {shipment.stages.map((stage, index) => {
           const isLast = index === shipment.stages.length - 1;
           const isCompleted = stage.state === 'completed';
+          const isHold = stage.state === 'hold';
           const isActive = stage.state === 'active';
+          const isHighlighted = isHold || isActive;
 
           return (
             <div key={stage.id} className="relative flex items-start gap-4">
@@ -123,21 +146,23 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
                 <div
                   aria-hidden="true"
                   className={`absolute left-4 top-9 bottom-[-20px] w-0.5 ${
-                    isCompleted ? 'bg-[#10B981]' : 'bg-slate-200'
+                    isCompleted ? 'bg-[#059669]' : 'bg-slate-200'
                   }`}
                 />
               )}
               <div className="relative shrink-0 mt-0.5">
-                {isActive && (
+                {isHighlighted && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-[#F59E0B]/40 animate-hub-ring"
+                    className="absolute inset-0 rounded-full bg-[#D97706]/40 animate-hub-ring"
                   />
                 )}
                 <div
                   className={`relative w-8 h-8 rounded-full flex items-center justify-center border-2 ${
                     isCompleted
-                      ? 'bg-[#10B981] border-[#10B981]'
+                      ? 'bg-[#059669] border-[#059669]'
+                      : isHold
+                      ? 'bg-[#D97706] border-[#D97706]'
                       : isActive
                       ? 'bg-[#F59E0B] border-[#F59E0B]'
                       : 'bg-white border-slate-300'
@@ -147,15 +172,15 @@ export function RouteProgressTracker({ shipment }: RouteProgressTrackerProps) {
                 </div>
               </div>
               <div className="min-w-0 flex-1 pb-1">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-start justify-between gap-2">
                   <span className="text-sm font-semibold text-[#0F172A]">
                     {stage.label}
                   </span>
                   <span
-                    className={`text-xs font-semibold whitespace-nowrap ${
+                    className={`text-xs font-semibold text-right shrink-0 ${
                       isCompleted
                         ? 'text-[#059669]'
-                        : isActive
+                        : isHighlighted
                         ? 'text-[#B45309]'
                         : 'text-slate-400'
                     }`}

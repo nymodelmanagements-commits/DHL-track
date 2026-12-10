@@ -41,6 +41,31 @@ export function formatEstimatedDelivery(
 }
 
 /**
+ * Formats a realistic multi-day delivery window (e.g. 5-6 business days)
+ * such as "Wednesday, Dec 16 – Thursday, Dec 17".
+ */
+export function formatEstimatedDeliveryRange(
+  baseDate: Date,
+  minBusinessDays: number,
+  maxBusinessDays: number,
+  locale = 'en-US'
+): string {
+  const start = addBusinessDays(baseDate, minBusinessDays);
+  const end = addBusinessDays(baseDate, maxBusinessDays);
+
+  const fmt = (d: Date) => {
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(d);
+    const monthDay = new Intl.DateTimeFormat(locale, {
+      month: 'short',
+      day: 'numeric',
+    }).format(d);
+    return `${weekday}, ${monthDay}`;
+  };
+
+  return `${fmt(start)} – ${fmt(end)}`;
+}
+
+/**
  * Computes a realistic past timestamp within the last 24 hours from a base date.
  */
 export function getPastEventTimestamp(

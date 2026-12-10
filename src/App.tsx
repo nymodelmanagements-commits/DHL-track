@@ -91,7 +91,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F1F5F9] text-[#0F172A]">
       <Header
         onFocusTrack={handleFocusTrack}
         onOpenInfo={(topic) => setInfoTopic(topic)}
@@ -159,7 +159,7 @@ export default function App() {
               onClick={() => setInfoTopic('support')}
               className="hover:text-[#0F172A] transition-colors cursor-pointer"
             >
-              Customer Support
+              Customs &amp; Support
             </button>
           </div>
         </div>

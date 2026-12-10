@@ -5,6 +5,7 @@ import {
   createCustomShipment,
   findShipmentById,
   formatEstimatedDelivery,
+  formatEstimatedDeliveryRange,
   getPastEventTimestamp,
   normalizeTrackingId,
   validateNewShipmentInput,
@@ -27,10 +28,25 @@ test('addBusinessDays skips weekends accurately', () => {
   assert.equal(thursPlusFour.getDay(), 3); // Wednesday
 });
 
-test('formatEstimatedDelivery formats expected weekday, month day, and window', () => {
+test('formatEstimatedDelivery and formatEstimatedDeliveryRange format expected dates', () => {
   const monday = new Date(2026, 11, 7, 12, 0, 0);
   const formatted = formatEstimatedDelivery(monday, 4, 'by 6:00 PM', 'en-US');
   assert.equal(formatted, 'Friday, Dec 11 by 6:00 PM');
+
+  const wednesday = new Date(2026, 11, 9, 15, 0, 0);
+  const range = formatEstimatedDeliveryRange(wednesday, 5, 6, 'en-US');
+  assert.equal(range, 'Wednesday, Dec 16 – Thursday, Dec 17');
+});
+
+test('default shipment reflects Leipzig clearance hold and past-48h chronological events', () => {
+  const shipment = INITIAL_SHIPMENTS['AV-849203715-CH'];
+  assert.ok(shipment);
+  assert.equal(shipment.clearanceAlert?.manifestRef, 'EU-TRN-774819-DE');
+  assert.equal(shipment.events.length, 5);
+  for (let i = 1; i < shipment.events.length; i += 1) {
+    assert.ok(shipment.events[i].hoursAgo > shipment.events[i - 1].hoursAgo);
+    assert.ok(shipment.events[i].hoursAgo <= 48);
+  }
 });
 
 test('getPastEventTimestamp computes strictly earlier chronological timestamps', () => {

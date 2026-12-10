@@ -54,7 +54,7 @@ export function Header({
             onClick={() => onOpenInfo('support')}
             className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded px-1 py-1"
           >
-            Support
+            Customs &amp; Support
           </button>
         </nav>
 

@@ -20,7 +20,7 @@ export function TravelHistoryTimeline({
           id="travel-history-heading"
           className="font-display text-lg font-bold text-[#0F172A]"
         >
-          Detailed Travel History
+          Detailed Travel &amp; Clearance History
         </h3>
         <span className="text-xs font-medium text-slate-500 tabular-nums">
           {shipment.events.length} Scans Recorded
@@ -31,6 +31,7 @@ export function TravelHistoryTimeline({
         {shipment.events.map((event, index) => {
           const isLatest = index === 0;
           const isLast = index === shipment.events.length - 1;
+          const isDelayEvent = event.highlight === 'delay' || (isLatest && shipment.statusTone === 'delay');
           const { dateLabel, timeLabel } = getPastEventTimestamp(
             referenceDate,
             event.hoursAgo
@@ -48,9 +49,11 @@ export function TravelHistoryTimeline({
               <div className="relative z-10 mt-1.5 shrink-0">
                 <div
                   className={`w-4 h-4 rounded-full border-2 ${
-                    isLatest
+                    isDelayEvent
+                      ? 'bg-[#D97706] border-amber-200'
+                      : isLatest
                       ? 'bg-[#F59E0B] border-amber-200'
-                      : 'bg-white border-[#10B981]'
+                      : 'bg-white border-[#059669]'
                   }`}
                 />
               </div>
@@ -59,7 +62,11 @@ export function TravelHistoryTimeline({
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
                   <h4
                     className={`text-sm sm:text-base font-semibold ${
-                      isLatest ? 'text-[#0F172A]' : 'text-slate-800'
+                      isDelayEvent
+                        ? 'text-amber-950'
+                        : isLatest
+                        ? 'text-[#0F172A]'
+                        : 'text-slate-800'
                     }`}
                   >
                     {event.title}
@@ -69,12 +76,22 @@ export function TravelHistoryTimeline({
                   </time>
                 </div>
 
-                <p className="mt-1 text-xs font-semibold tracking-wide text-slate-500">
+                <p
+                  className={`mt-1 text-xs font-semibold tracking-wide ${
+                    isDelayEvent ? 'text-[#B45309]' : 'text-slate-500'
+                  }`}
+                >
                   {event.location}
                 </p>
 
                 {event.note && (
-                  <p className="mt-2 text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-3.5 py-2.5">
+                  <p
+                    className={`mt-2 text-sm rounded-lg px-3.5 py-2.5 border ${
+                      isDelayEvent
+                        ? 'bg-[#FEF3C7] border-amber-300 text-amber-950'
+                        : 'bg-slate-50 border-slate-200/80 text-slate-600'
+                    }`}
+                  >
                     {event.note}
                   </p>
                 )}
